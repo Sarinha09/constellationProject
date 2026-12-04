@@ -1,0 +1,17 @@
+# Variáveis de ambiente 
+.env
+
+# Backend (Java / Maven)
+backend/target/
+backend/.mvn/
+*.class
+*.jar
+
+# Frontend (React / Node)
+frontend/node_modules/
+frontend/dist/
+
+# IDEs e Sistema
+.vscode/
+.idea/
+.DS_Store
