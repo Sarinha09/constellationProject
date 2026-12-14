@@ -32,10 +32,13 @@ public class WorkController {
 
     // GET /api/works/user/1?status=IN_PROGRESS
     @GetMapping("/user/{userId}")
-    public ResponseEntity<List<WorkResponse>> findByUserAndStatus(
+    public ResponseEntity<List<WorkResponse>> findByUser(
             @PathVariable Long userId,
-            @RequestParam PersonalStatus status) {
-        return ResponseEntity.ok(workService.findByUserIdAndStatus(userId, status));
+            @RequestParam(required = false) PersonalStatus status) {
+        if (status != null) {
+            return ResponseEntity.ok(workService.findByUserIdAndStatus(userId, status));
+        }
+        return ResponseEntity.ok(workService.findByUserId(userId));
     }
 
     @PutMapping("/{id}")

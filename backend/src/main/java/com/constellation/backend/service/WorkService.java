@@ -99,4 +99,11 @@ public class WorkService {
         }
         workRepository.deleteById(id);
     }
+
+    public List<WorkResponse> findByUserId(Long userId) {
+        return workRepository.findByUserId(userId)
+                .stream()
+                .map(WorkResponse::from)
+                .toList();
+    }
 }

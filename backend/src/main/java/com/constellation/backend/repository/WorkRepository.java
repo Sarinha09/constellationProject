@@ -13,6 +13,7 @@ public interface WorkRepository extends JpaRepository<Work, Long>{
     List<Work> findByUserId(Long userId);
     List<Work> findByUserIdAndStatus(Long userId, PersonalStatus status);
     List<Work> findByUserIdAndTitleContainingIgnoreCase(Long userId, String title);
+    
 
     
 }

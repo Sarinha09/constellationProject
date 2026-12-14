@@ -35,4 +35,25 @@ public class User {
         this.createdAt = LocalDateTime.now();
     }
 
+    @Column(name = "display_name", length = 100)
+    private String displayName;
+
+    @Column(length = 150)
+    private String modifier;
+
+    @Column(columnDefinition = "TEXT")
+    private String bio;
+
+    @Column(name = "avatar_url", length = 500)
+    private String avatarUrl;
+
+    @Column(name = "banner_url", length = 500)
+    private String bannerUrl;
+
+    @Column(name = "theme_color", length = 20)
+    private String themeColor = "#B9A6FF";
+
+    @Column(name = "is_library_private")
+    private Boolean isLibraryPrivate = false;
+
 }

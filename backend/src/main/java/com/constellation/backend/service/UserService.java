@@ -1,11 +1,14 @@
 package com.constellation.backend.service;
 
 import com.constellation.backend.dto.CreateUserRequest;
+import com.constellation.backend.dto.UserProfileRequest;
+import com.constellation.backend.dto.UserProfileResponse;
 import com.constellation.backend.dto.UserResponse;
 import com.constellation.backend.model.User;
 import com.constellation.backend.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -49,6 +52,42 @@ public class UserService {
         User user = userRepository.findById(id)
             .orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado."));
         return UserResponse.from(user);
+    }
+
+    @Transactional(readOnly = true)
+    public UserProfileResponse findByUsername(String username) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado."));
+        return UserProfileResponse.from(user);
+    }
+
+    @Transactional(readOnly = true)
+    public UserProfileResponse findById(Long id) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado."));
+        return UserProfileResponse.from(user);
+    }
+
+    @Transactional
+    public UserProfileResponse updateProfile(Long id, UserProfileRequest request) {
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Usuário não encontrado."));
+
+        user.setDisplayName(request.displayName());
+        user.setModifier(request.modifier());
+        user.setBio(request.bio());
+        user.setAvatarUrl(request.avatarUrl());
+        user.setBannerUrl(request.bannerUrl());
+
+        if (request.themeColor() != null && !request.themeColor().isBlank()) {
+            user.setThemeColor(request.themeColor());
+        }
+        if (request.isLibraryPrivate() != null) {
+            user.setIsLibraryPrivate(request.isLibraryPrivate());
+        }
+
+        User updated = userRepository.save(user);
+        return UserProfileResponse.from(updated);
     }
     
 }
